@@ -1,0 +1,42 @@
+<div class="w-full flex items-center justify-center py-20">
+  <div class="bg-white shadow-lg rounded-lg w-full max-w-4xl p-6">
+    <h1 class="text-2xl font-semibold text-center mb-4">Real-Time Chat</h1>
+
+    <div id="messages" class="border h-68 overflow-y-auto p-3 rounded mb-4 bg-gray-50 space-y-2">
+      @for (message of messages(); track message.id) {
+      <app-message-item
+        [message]="{
+          messageFrom: message.messageFrom,
+          messageContent: message.messageContent,
+          createdAt: message.createdAt
+        }"
+        class="block"
+      />
+      }
+    </div>
+
+    <div>
+      <form [formGroup]="messageForm" (ngSubmit)="handleSubmit()" class="space-y-2">
+        <input
+          id="user"
+          type="text"
+          placeholder="Your name"
+          class="w-full border px-3 py-2 rounded focus:ring focus:ring-blue-300"
+          formControlName="messageFrom"
+        />
+        <input
+          id="message"
+          type="text"
+          placeholder="Type a message..."
+          class="w-full border px-3 py-2 rounded focus:ring focus:ring-blue-300"
+          formControlName="messageContent"
+        />
+        <button
+          class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition cursor-pointer"
+        >
+          Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
